@@ -1,6 +1,7 @@
 /* ============================================================================
- * 《檐上飞花》离线轻量音效引擎（纯 Web Audio API 合成，零外部音频依赖）
- * 支持：五声轻柔拨弦背景音 / 敲瓷三阶清脆声 / 碎瓷迸溅 / 铁剪咔嚓 / 贴瓷落位 / 朱印轻响
+ * 《檐上飞花》音频引擎
+ * 背景音乐：高保真古箫循环 MP3（assets/audio/bgm_xiao.mp3）
+ * 工艺音效：纯 Web Audio API 实时合成（敲瓷 / 碎瓷 / 铁剪 / 贴瓷 / 盖印）
  * ============================================================================ */
 (function () {
   "use strict";
@@ -9,10 +10,15 @@
     constructor() {
       this.ctx = null;
       this.enabled = false;
-      this.bgmTimer = null;
-      this.bgmStep = 0;
-      this.scale = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25]; // C大调五声
-      this.melody = [0, 2, 3, 4, 5, 4, 3, 2, 1, 2, 3, 5, 4, 3, 2, 0];
+      this.userMuted = false;
+      this.autoStarted = false;
+      this.targetVol = 0.55;
+      this.fadeTimer = null;
+
+      this.bgm = new Audio("assets/audio/bgm_xiao.mp3");
+      this.bgm.loop = true;
+      this.bgm.preload = "auto";
+      this.bgm.volume = 0;
     }
 
     ensureContext() {
@@ -27,13 +33,60 @@
       return this.ctx;
     }
 
+    fadeTo(target, durationMs = 600, onDone) {
+      if (this.fadeTimer) {
+        clearInterval(this.fadeTimer);
+        this.fadeTimer = null;
+      }
+      const start = this.bgm.volume;
+      const steps = Math.max(1, Math.round(durationMs / 30));
+      let count = 0;
+      this.fadeTimer = setInterval(() => {
+        count++;
+        const p = Math.min(1, count / steps);
+        this.bgm.volume = Math.max(0, Math.min(1, start + (target - start) * p));
+        if (p >= 1) {
+          clearInterval(this.fadeTimer);
+          this.fadeTimer = null;
+          if (onDone) onDone();
+        }
+      }, 30);
+    }
+
+    startBgm() {
+      try {
+        const playPromise = this.bgm.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise
+            .then(() => {
+              this.fadeTo(this.targetVol, 650);
+            })
+            .catch(() => {});
+        } else {
+          this.fadeTo(this.targetVol, 650);
+        }
+      } catch (e) {}
+    }
+
+    stopBgm() {
+      if (this.fadeTimer) {
+        clearInterval(this.fadeTimer);
+        this.fadeTimer = null;
+      }
+      this.bgm.pause();
+      this.bgm.volume = 0;
+    }
+
     toggle() {
       this.enabled = !this.enabled;
+      this.autoStarted = true;
       if (this.enabled) {
+        this.userMuted = false;
         this.ensureContext();
         this.startBgm();
-        this.playChime(523.25, 0.08, 0.35);
+        this.playChime(523.25, 0.06, 0.28);
       } else {
+        this.userMuted = true;
         this.stopBgm();
       }
       return this.enabled;
@@ -45,25 +98,26 @@
       }
     }
 
-    startBgm() {
-      this.stopBgm();
-      if (!this.enabled) return;
-      this.bgmTimer = window.setInterval(() => {
-        if (!this.enabled || !this.ctx || this.ctx.state !== "running") return;
-        const noteIdx = this.melody[this.bgmStep % this.melody.length];
-        const freq = this.scale[noteIdx];
-        this.playPluck(freq, 0.028, 1.35);
-        if (this.bgmStep % 4 === 0) {
-          this.playPluck(freq * 0.5, 0.02, 1.9);
-        }
-        this.bgmStep++;
-      }, 920);
-    }
-
-    stopBgm() {
-      if (this.bgmTimer) {
-        clearInterval(this.bgmTimer);
-        this.bgmTimer = null;
+    autoStartOnce(onStateChange) {
+      if (this.autoStarted || this.userMuted) return;
+      this.autoStarted = true;
+      this.enabled = true;
+      this.ensureContext();
+      const playPromise = this.bgm.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            this.fadeTo(this.targetVol, 800);
+            if (onStateChange) onStateChange(true);
+          })
+          .catch(() => {
+            this.enabled = false;
+            this.autoStarted = false;
+            if (onStateChange) onStateChange(false);
+          });
+      } else {
+        this.fadeTo(this.targetVol, 800);
+        if (onStateChange) onStateChange(true);
       }
     }
 
@@ -100,7 +154,7 @@
       osc2.stop(now + dur + 0.02);
     }
 
-    playChime(freq = 880, vol = 0.08, dur = 0.45) {
+    playChime(freq = 880, vol = 0.07, dur = 0.42) {
       if (!this.enabled) return;
       const ctx = this.ensureContext();
       if (!ctx) return;
@@ -131,7 +185,7 @@
         osc.type = "sine";
         osc.frequency.setValueAtTime(base * ratio, now);
         osc.frequency.exponentialRampToValueAtTime(base * ratio * 0.96, now + 0.25);
-        const amp = (idx === 0 ? 0.11 : idx === 1 ? 0.055 : 0.03);
+        const amp = idx === 0 ? 0.1 : idx === 1 ? 0.05 : 0.026;
         g.gain.setValueAtTime(0.0001, now);
         g.gain.linearRampToValueAtTime(amp, now + 0.004);
         g.gain.exponentialRampToValueAtTime(0.0001, now + 0.22 - idx * 0.04);
@@ -148,7 +202,6 @@
       const ctx = this.ensureContext();
       if (!ctx) return;
       const now = ctx.currentTime;
-      // Short filtered noise burst
       const bufSize = Math.floor(ctx.sampleRate * 0.22);
       const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
       const data = buf.getChannelData(0);
@@ -161,14 +214,13 @@
       hp.type = "highpass";
       hp.frequency.setValueAtTime(2200, now);
       const ng = ctx.createGain();
-      ng.gain.setValueAtTime(0.18, now);
+      ng.gain.setValueAtTime(0.16, now);
       ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
       noise.connect(hp);
       hp.connect(ng);
       ng.connect(ctx.destination);
       noise.start(now);
 
-      // Sparkling falling porcelain shards
       const freqs = [2450, 3120, 2080, 3580, 2760, 1890, 3340];
       freqs.forEach((f, i) => {
         const delay = 0.02 + i * 0.032 + Math.random() * 0.02;
@@ -177,7 +229,7 @@
         osc.type = "sine";
         osc.frequency.setValueAtTime(f, now + delay);
         g.gain.setValueAtTime(0.0001, now + delay);
-        g.gain.linearRampToValueAtTime(0.055, now + delay + 0.003);
+        g.gain.linearRampToValueAtTime(0.05, now + delay + 0.003);
         g.gain.exponentialRampToValueAtTime(0.0001, now + delay + 0.16);
         osc.connect(g);
         g.connect(ctx.destination);
@@ -205,20 +257,18 @@
       bp.frequency.setValueAtTime(3400, now);
       bp.Q.value = 3.2;
       const g = ctx.createGain();
-      g.gain.setValueAtTime(0.24, now);
+      g.gain.setValueAtTime(0.22, now);
       g.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
       src.connect(bp);
       bp.connect(g);
       g.connect(ctx.destination);
       src.start(now);
-      this.playChime(2180, 0.04, 0.12);
+      this.playChime(2180, 0.036, 0.12);
     }
 
     // 瓷片落位轻叩
     playPlaceTile() {
       if (!this.enabled) return;
-      const ctx = this.ensureContext();
-      if (!ctx) return;
       this.playPorcelainTap(2);
     }
 
@@ -226,7 +276,7 @@
     playSealComplete() {
       if (!this.enabled) return;
       [392.0, 493.88, 587.33, 783.99].forEach((f, i) => {
-        setTimeout(() => this.playPluck(f, 0.06, 1.15), i * 85);
+        setTimeout(() => this.playPluck(f, 0.055, 1.05), i * 85);
       });
     }
   }

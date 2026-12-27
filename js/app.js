@@ -299,8 +299,19 @@
   $("#btn-audio").addEventListener("click", () => {
     const on = window.soundEngine.toggle();
     $("#btn-audio").classList.toggle("on", on);
-    showToast(on ? "已开启古筝与工艺音效" : "已静音");
+    showToast(on ? "已开启古箫配乐与工艺音效" : "已静音");
   });
+
+  // Auto-start ancient xiao BGM on first user gesture (unless user clicked #btn-audio directly)
+  const onFirstGesture = (e) => {
+    if (e.target && e.target.closest("#btn-audio")) return;
+    window.soundEngine.autoStartOnce((on) => {
+      $("#btn-audio").classList.toggle("on", on);
+    });
+  };
+  document.addEventListener("pointerdown", onFirstGesture, { passive: true });
+  document.addEventListener("touchstart", onFirstGesture, { passive: true });
+  document.addEventListener("click", onFirstGesture, { passive: true });
 
   $("#btn-close-modal").addEventListener("click", closeModal);
 
@@ -1105,7 +1116,7 @@
         <li><strong>IMG-14</strong>：谢振发《祈求吉庆》剪黏作品 — 丘崈（CC0）</li>
         <li><strong>IMG-01/02/04/05/06/10/12/15/16/17/18</strong>：基于统一“矿物工笔 × 剪瓷雕瓷釉拼贴”美术圣经定制生成。</li>
       </ul>
-      <p style="font-size:16px;color:#665C55;margin-top:12px;">全部音频均由前端 Web Audio API 实时合成，零外部依赖，支持离线完整体验。</p>
+      <p style="font-size:16px;color:#665C55;margin-top:12px;">背景古箫配乐《古箫吟风曲》为本地高保真 MP3 音轨（源自用户提供公开分享视频提取并做淡入淡出循环处理）；敲瓷、碎瓷、铁剪等工艺短音效由 Web Audio API 实时合成。</p>
     `);
   }
 

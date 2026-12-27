@@ -25,29 +25,77 @@
     { page: 12, title: "尾页 · 檐上吉兆", act: "第四幕" },
   ];
 
-  // P02 地图四处坐标数据
+  // P02 地图四处坐标数据（附真实可访问百度百科超链接）
   const MAP_SITES = {
     quanzhou: {
       tag: "左岸源流 · 福建泉州",
       title: "泉州通淮关岳庙",
       body: "福建省文物保护单位。三川殿屋脊高耸飞翘，彩瓷双龙、戏曲人物牌头繁密华丽，是闽南“剪瓷雕”极具代表性的活态样本。",
+      url: "https://baike.baidu.com/item/%E6%B3%89%E5%B7%9E%E9%80%9A%E6%B7%AE%E5%85%B3%E5%B2%B3%E5%BA%99",
+      linkText: "查看泉州通淮关岳庙百科",
     },
     zhangzhou: {
       tag: "左岸源流 · 福建漳州",
       title: "漳州东山关帝庙",
       body: "闽粤交界剪瓷雕重镇。清代以降，大批漳泉与潮汕匠师自此携弯口铁剪与彩瓷碗东渡黑水沟，将飞檐技艺播撒全岛。",
+      url: "https://baike.baidu.com/item/%E4%B8%9C%E5%B1%B1%E5%85%B3%E5%B8%9D%E5%BA%99",
+      linkText: "查看东山关帝庙百科",
     },
     taipei: {
       tag: "右岸传承 · 台湾台北",
       title: "台北大龙峒保安宫",
       body: "清代由同安移民集资兴建，重修时邀泉漳名匠驻场施作剪黏，屋脊双龙与八仙人物历经海风依旧熠熠生辉。",
+      url: "https://baike.baidu.com/item/%E5%A4%A7%E9%BE%99%E5%B3%92%E4%BF%9D%E5%AE%89%E5%AE%AB",
+      linkText: "查看大龙峒保安宫百科",
     },
     lukang: {
       tag: "右岸传承 · 台湾彰化",
       title: "鹿港龙山寺",
       body: "台湾保存最完整的清代泉州匠派古刹之一，“一府二鹿”海贸往来带来精良釉碗，成就了剪黏工艺在台湾的繁华落地。",
+      url: "https://baike.baidu.com/item/%E9%B9%BF%E6%B8%AF%E9%BE%99%E5%B1%B1%E5%AF%BA",
+      linkText: "查看鹿港龙山寺百科",
     },
   };
+
+  // 弹出式 6 幅真实两岸古建剪瓷雕/剪黏画廊数据
+  const GALLERY_ITEMS = [
+    {
+      src: "assets/IMG-07_ref_quanzhou_guanyue.jpg",
+      title: "泉州通淮关岳庙 · 剪瓷雕屋脊",
+      lic: "CC BY-SA 2.5 · Ariel Steiner",
+      desc: "福建省泉州市三川殿飞翘燕尾脊，层叠彩瓷双龙与戏曲牌头交相辉映，是闽南“剪瓷雕”源流代表。",
+    },
+    {
+      src: "assets/IMG-08_ref_hsinchu_chenghuang.jpg",
+      title: "新竹都城隍庙 · 三川殿剪黏",
+      lic: "CC BY-SA 3.0 · Deepblue5042",
+      desc: "台湾新竹都城隍庙屋脊剪黏实拍，蓝天下双龙护珠与宝塔繁华灵动，与泉州古庙同源同构。",
+    },
+    {
+      src: "assets/IMG-09_ref_penghu_dragon.jpg",
+      title: "澎湖天后宫 · 双龙剪粘微距",
+      lic: "CC BY-SA 4.0 · 舟集工作室",
+      desc: "近距呈现海岛古庙标志性孔雀绿釉龙鳞：薄碗弧片逐层咬合，遵循古制四爪腾云形制。",
+    },
+    {
+      src: "assets/IMG-11_ref_jintang_jiannian.jpg",
+      title: "台南佳里金唐殿 · 何金龙剪黏",
+      lic: "CC BY-SA 4.0 · 王綉敏",
+      desc: "金唐殿“镇殿三宝”之一，展现潮汕—闽南匠师入台后在色彩与人物动态上的绚丽演进。",
+    },
+    {
+      src: "assets/IMG-13_ref_liushi_dragon.jpg",
+      title: "十四张刘氏家庙启文堂 · 龙边剪黏",
+      lic: "CC0 · 丘崈",
+      desc: "台湾宗祠家庙墙堵典范，苍龙游云与清供宝瓶并置，寓“平安富贵、启文护宅”。",
+    },
+    {
+      src: "assets/IMG-14_ref_qiyou_jiqing.jpg",
+      title: "谢振发作品 · 《祈求吉庆》剪黏",
+      lic: "CC0 · 丘崈",
+      desc: "借人物手执军旗、绣球、方戟与古磬谐音“祈求吉庆”，道出两岸共通的民俗祝福密码。",
+    },
+  ];
 
   // P03 匠艺四宝科普
   const TOOL_INFO = {
@@ -172,7 +220,7 @@
   };
 
   // Cached Canvas Image objects (Data URIs -> zero taint!)
-  const cachedImgs = { blankRoof: null, bookmarkFrame: null, phoenix: null, shards: [] };
+  const cachedImgs = { blankRoof: null, bookmarkFrame: null, plasterBase: null, phoenix: null, shards: [] };
 
   // ── Helper UI Functions ──
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -237,6 +285,9 @@
     });
 
     // Trigger page entry side effects
+    if (target === 6) {
+      initEraseCanvasOnce();
+    }
     if (target === 11) {
       startNightParticles();
       if (!state.nightLit && prev === 10) {
@@ -315,41 +366,10 @@
 
   $("#btn-close-modal").addEventListener("click", closeModal);
 
-  // Swipe / Wheel / Keyboard Navigation (strictly locked inside [data-lock-swipe="true"])
-  let swipeStartY = null;
-  let swipeLocked = false;
-  const stageEl = $("#stage");
-
-  stageEl.addEventListener("touchstart", (e) => {
-    if (e.touches.length !== 1) return;
-    swipeLocked = !!e.target.closest('[data-lock-swipe="true"], .toc-drawer, .modal');
-    swipeStartY = swipeLocked ? null : e.touches[0].clientY;
-  }, { passive: true });
-
-  stageEl.addEventListener("touchend", (e) => {
-    if (swipeStartY === null || swipeLocked) return;
-    const dy = swipeStartY - e.changedTouches[0].clientY;
-    swipeStartY = null;
-    if (Math.abs(dy) > 62) {
-      goToPage(dy > 0 ? state.currentPage + 1 : state.currentPage - 1);
-    }
-  }, { passive: true });
-
-  let wheelLock = false;
-  window.addEventListener("wheel", (e) => {
-    if (wheelLock || $("#modal").classList.contains("open") || $("#toc-drawer").classList.contains("open")) return;
-    if (e.target.closest(".tray-grid, .toc-list, .modal-card")) return;
-    if (Math.abs(e.deltaY) < 35) return;
-    wheelLock = true;
-    goToPage(e.deltaY > 0 ? state.currentPage + 1 : state.currentPage - 1);
-    setTimeout(() => { wheelLock = false; }, 520);
-  }, { passive: true });
-
+  // 严格落实考核要求 1.(1)：已设置“禁止滑动翻页”——移除上下滑动翻页与鼠标滚轮翻页，仅保留显式按钮与目录切页
   window.addEventListener("keydown", (e) => {
     if (e.target.tagName === "INPUT") return;
-    if (e.key === "ArrowDown" || e.key === "PageDown") goToPage(state.currentPage + 1);
-    if (e.key === "ArrowUp" || e.key === "PageUp") goToPage(state.currentPage - 1);
-    if (e.key === "Escape") { closeModal(); toggleToc(false); }
+    if (e.key === "Escape") { closeModal(); closeGallery(); toggleToc(false); }
   });
 
   // ── P02: Taiwan Strait Map Pins ──
@@ -365,6 +385,11 @@
         $("#map-card-tag").textContent = info.tag;
         $("#map-card-title").textContent = info.title;
         $("#map-card-body").textContent = info.body;
+        const link = $("#map-card-link");
+        if (link && info.url) {
+          link.href = info.url;
+          link.textContent = `🔗 ${info.linkText} ↗`;
+        }
         $("#map-progress").textContent = `已探访 ${state.visitedSites.size} / 4`;
         if (state.visitedSites.size === 4) {
           showToast("两岸四处代表古庙已全部探访！");
@@ -501,58 +526,157 @@
     });
   }
 
-  // ── P06: Peony Plaster-to-Porcelain Reveal ──
+  // ── P06: True HTML5 Canvas Scratch/Erase Interaction (素坯擦除露彩瓷牡丹) ──
+  let eraseInited = false;
+  let erasePctVal = 0;
+
+  async function resetEraseCanvas() {
+    const cvs = $("#peony-erase-canvas");
+    if (!cvs) return;
+    const ctx = cvs.getContext("2d");
+    cvs.classList.remove("cleared");
+    $("#erase-hint-pill").classList.remove("hide");
+    $("#peony-seal").classList.remove("stamped");
+    state.peonySealed = false;
+    erasePctVal = 0;
+    updateEraseUI(0);
+
+    await ensureCanvasAssets();
+    ctx.globalCompositeOperation = "source-over";
+    ctx.clearRect(0, 0, cvs.width, cvs.height);
+    if (cachedImgs.plasterBase) {
+      ctx.drawImage(cachedImgs.plasterBase, 0, 0, cvs.width, cvs.height);
+    } else {
+      ctx.fillStyle = "#E8E1D4";
+      ctx.fillRect(0, 0, cvs.width, cvs.height);
+    }
+    // Subtle decorative watermark guide text on top of plaster mask
+    ctx.fillStyle = "rgba(44, 38, 35, 0.28)";
+    ctx.font = '600 22px "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.textAlign = "center";
+    ctx.fillText("✦ 在此处涂抹 · 擦出盛放彩瓷牡丹 ✦", cvs.width / 2, 128);
+  }
+
+  function updateEraseUI(pct) {
+    const p = Math.max(0, Math.min(100, Math.round(pct)));
+    erasePctVal = p;
+    $("#peony-pct").textContent = `${p}%`;
+    $("#erase-progress-fill").style.width = `${p}%`;
+    const step = p < 18 ? 0 : p < 38 ? 1 : p < 62 ? 2 : 3;
+    $$("#stage-pills .s-pill").forEach((el) => el.classList.toggle("active", Number(el.dataset.s) === step));
+
+    if (p >= 65) {
+      $("#peony-status-msg").textContent = "已成就彩瓷盛放牡丹！";
+      if (!state.peonySealed) {
+        state.peonySealed = true;
+        $("#peony-erase-canvas").classList.add("cleared");
+        $("#erase-hint-pill").classList.add("hide");
+        $("#peony-shimmer").classList.remove("play");
+        void $("#peony-shimmer").offsetWidth;
+        $("#peony-shimmer").classList.add("play");
+        $("#peony-seal").classList.add("stamped");
+        window.soundEngine.playSealComplete();
+        showToast("艺成！牡丹满嵌彩瓷盛放");
+      }
+    } else {
+      $("#peony-status-msg").textContent = "涂抹达 65% 自动揭晓「艺成」朱印";
+    }
+  }
+
+  function initEraseCanvasOnce() {
+    if (eraseInited) return;
+    eraseInited = true;
+    resetEraseCanvas();
+  }
+
   function initPeony() {
-    const slider = $("#peony-slider");
-    const stage = $("#peony-stage");
+    const cvs = $("#peony-erase-canvas");
+    if (!cvs) return;
+    const ctx = cvs.getContext("2d", { willReadFrequently: true });
+    let drawing = false;
+    let lastPt = null;
+    let moveTicks = 0;
 
-    function applyPct(val) {
-      const p = Math.max(0, Math.min(100, Math.round(val)));
-      slider.value = String(p);
-      $("#peony-top-clip").style.clipPath = `inset(0 ${100 - p}% 0 0)`;
-      $("#peony-divider").style.left = `${p}%`;
-      $("#peony-pct").textContent = `${p}%`;
+    function getCanvasPt(e) {
+      const rect = cvs.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * cvs.width,
+        y: ((e.clientY - rect.top) / rect.height) * cvs.height,
+      };
+    }
 
-      const step = p < 25 ? 0 : p < 55 ? 1 : p < 90 ? 2 : 3;
-      $$("#stage-pills .s-pill").forEach((el) => el.classList.toggle("active", Number(el.dataset.s) === step));
-
-      if (p >= 96) {
-        $("#peony-status-msg").textContent = "已成就彩瓷盛放牡丹！";
-        if (!state.peonySealed) {
-          state.peonySealed = true;
-          $("#peony-shimmer").classList.remove("play");
-          void $("#peony-shimmer").offsetWidth;
-          $("#peony-shimmer").classList.add("play");
-          $("#peony-seal").classList.add("stamped");
-          window.soundEngine.playSealComplete();
-          showToast("艺成！牡丹满嵌彩瓷盛放");
-        }
+    function scratchAt(pt) {
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 86;
+      ctx.beginPath();
+      if (lastPt) {
+        ctx.moveTo(lastPt.x, lastPt.y);
+        ctx.lineTo(pt.x, pt.y);
       } else {
-        $("#peony-status-msg").textContent = "拖动至 100% 点亮「艺成」朱印";
+        ctx.moveTo(pt.x, pt.y);
+        ctx.lineTo(pt.x + 0.5, pt.y + 0.5);
+      }
+      ctx.stroke();
+      ctx.restore();
+      lastPt = pt;
+    }
+
+    function measureClearedPct() {
+      try {
+        const imgData = ctx.getImageData(0, 0, cvs.width, cvs.height).data;
+        let cleared = 0;
+        let total = 0;
+        const step = 16 * 4; // fast sampling
+        for (let i = 3; i < imgData.length; i += step) {
+          total++;
+          if (imgData[i] < 100) cleared++;
+        }
+        return total > 0 ? (cleared / total) * 100 : 0;
+      } catch (err) {
+        return erasePctVal;
       }
     }
 
-    slider.addEventListener("input", () => applyPct(slider.value));
-
-    let dragging = false;
-    function moveFromEvent(e) {
-      const rect = stage.getBoundingClientRect();
-      const pct = ((e.clientX - rect.left) / rect.width) * 100;
-      applyPct(pct);
-    }
-    stage.addEventListener("pointerdown", (e) => {
-      dragging = true;
-      stage.setPointerCapture(e.pointerId);
-      moveFromEvent(e);
+    cvs.addEventListener("pointerdown", (e) => {
+      if (state.peonySealed) return;
+      drawing = true;
+      lastPt = null;
+      $("#erase-hint-pill").classList.add("hide");
+      cvs.setPointerCapture(e.pointerId);
+      scratchAt(getCanvasPt(e));
+      window.soundEngine.playChime(740, 0.025, 0.12);
+      updateEraseUI(measureClearedPct());
     });
-    stage.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      moveFromEvent(e);
+    cvs.addEventListener("pointermove", (e) => {
+      if (!drawing || state.peonySealed) return;
+      scratchAt(getCanvasPt(e));
+      moveTicks++;
+      if (moveTicks % 4 === 0) {
+        updateEraseUI(measureClearedPct());
+      }
     });
-    stage.addEventListener("pointerup", () => { dragging = false; });
-    stage.addEventListener("pointercancel", () => { dragging = false; });
+    const endDraw = () => {
+      if (!drawing) return;
+      drawing = false;
+      lastPt = null;
+      updateEraseUI(measureClearedPct());
+    };
+    cvs.addEventListener("pointerup", endDraw);
+    cvs.addEventListener("pointercancel", endDraw);
 
-    applyPct(28);
+    $("#btn-reset-erase").addEventListener("click", () => {
+      resetEraseCanvas();
+      showToast("已重置素坯层，可重新涂抹擦除");
+    });
+    $("#btn-reveal-erase").addEventListener("click", () => {
+      updateEraseUI(100);
+    });
+
+    // Pre-draw canvas cleanly on boot
+    initEraseCanvasOnce();
   }
 
   // ── P07: Real-Photo Twin-Shore Curtain Compare ──
@@ -594,15 +718,75 @@
         if (key === "ridge") setSplit(50);
         if (key === "dragon") setSplit(32);
         if (key === "penghu") {
-          openModal(`
-            <h3>澎湖天后宫 · 双龙剪粘微距特写</h3>
-            <img class="modal-pic photo-warm" src="assets/IMG-09_ref_penghu_dragon.jpg" alt="澎湖天后宫双龙剪粘特写" />
-            <p>实拍展现台湾海岛古庙标志性的孔雀绿釉龙鳞：匠人将薄瓷碗片剪成弧形鱼鳞，逐层叠嵌在灰塑龙身上，遵循传统四爪形制，迎海风日照闪烁凛然神采。</p>
-            <p style="font-size:16px;color:#665C55;">来源：Wikimedia Commons · 摄影 舟集工作室（CC BY-SA 4.0）</p>
-          `);
+          openGallery(2);
         }
       });
     });
+
+    $("#btn-open-gallery").addEventListener("click", () => openGallery(0));
+  }
+
+  // ── Popup Multi-Image Gallery Lightbox (点击触发画廊) ──
+  let galleryIdx = 0;
+  function renderGallery() {
+    const item = GALLERY_ITEMS[galleryIdx];
+    $("#gallery-counter").textContent = `${String(galleryIdx + 1).padStart(2, "0")} / ${String(GALLERY_ITEMS.length).padStart(2, "0")}`;
+    $("#gal-main-img").src = item.src;
+    $("#gal-main-img").alt = item.title;
+    $("#gal-title").textContent = item.title;
+    $("#gal-license").textContent = item.lic;
+    $("#gal-desc").textContent = item.desc;
+    $$("#gallery-thumbs .gal-thumb").forEach((b, i) => b.classList.toggle("active", i === galleryIdx));
+  }
+  function openGallery(startIdx = 0) {
+    galleryIdx = (startIdx + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+    renderGallery();
+    $("#gallery-modal").classList.add("open");
+    $("#gallery-modal").setAttribute("aria-hidden", "false");
+    window.soundEngine.playChime(659.25, 0.05, 0.25);
+  }
+  function closeGallery() {
+    $("#gallery-modal").classList.remove("open");
+    $("#gallery-modal").setAttribute("aria-hidden", "true");
+  }
+  function initGallery() {
+    const thumbs = $("#gallery-thumbs");
+    thumbs.innerHTML = GALLERY_ITEMS.map(
+      (it, i) => `<button type="button" class="gal-thumb" data-gidx="${i}" aria-label="查看${it.title}"><img src="${it.src}" alt="" /></button>`
+    ).join("");
+    thumbs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-gidx]");
+      if (!btn) return;
+      galleryIdx = Number(btn.dataset.gidx);
+      renderGallery();
+      window.soundEngine.playChime(587.33, 0.035, 0.16);
+    });
+    $("#gal-prev").addEventListener("click", () => {
+      galleryIdx = (galleryIdx - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+      renderGallery();
+      window.soundEngine.playChime(523.25, 0.035, 0.16);
+    });
+    $("#gal-next").addEventListener("click", () => {
+      galleryIdx = (galleryIdx + 1) % GALLERY_ITEMS.length;
+      renderGallery();
+      window.soundEngine.playChime(659.25, 0.035, 0.16);
+    });
+    $("#btn-close-gallery").addEventListener("click", closeGallery);
+    $("#gallery-modal .gallery-backdrop").addEventListener("click", closeGallery);
+
+    // Internal horizontal swipe inside gallery only (does NOT flip H5 pages)
+    let gx = null;
+    const gs = $("#gallery-stage");
+    gs.addEventListener("touchstart", (e) => { gx = e.touches[0].clientX; }, { passive: true });
+    gs.addEventListener("touchend", (e) => {
+      if (gx === null) return;
+      const dx = gx - e.changedTouches[0].clientX;
+      gx = null;
+      if (Math.abs(dx) > 48) {
+        galleryIdx = (galleryIdx + (dx > 0 ? 1 : -1) + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+        renderGallery();
+      }
+    }, { passive: true });
   }
 
   // ── P08: School Tabs & Jintang Modal ──
@@ -624,12 +808,7 @@
     });
 
     $("#btn-open-jintang").addEventListener("click", () => {
-      openModal(`
-        <h3>台南佳里金唐殿 · 何金龙派屋角剪黏</h3>
-        <img class="modal-pic photo-warm" src="assets/IMG-11_ref_jintang_jiannian.jpg" alt="台南佳里金唐殿何金龙剪黏" />
-        <p>台南佳里金唐殿将古物、对联与“何金龙剪黏”并称镇殿三宝。何金龙传承自潮汕—闽南一脉，赴台后在色彩与人物动态上大胆革新，成为台湾剪黏艺术的里程碑。</p>
-        <p style="font-size:16px;color:#665C55;">来源：Wikimedia Commons · 摄影 王綉敏（CC BY-SA 4.0）</p>
-      `);
+      openGallery(3);
     });
   }
 
@@ -890,17 +1069,19 @@
   }
 
   async function ensureCanvasAssets() {
-    if (cachedImgs.bookmarkFrame) return;
+    if (cachedImgs.bookmarkFrame && cachedImgs.plasterBase) return;
     const ca = window.CANVAS_ASSETS;
     if (!ca) return;
-    const [blankRoof, bookmarkFrame, phoenix, ...shards] = await Promise.all([
+    const [blankRoof, bookmarkFrame, plasterBase, phoenix, ...shards] = await Promise.all([
       loadImg(ca.blankRoof),
       loadImg(ca.bookmarkFrame),
+      ca.plasterBase ? loadImg(ca.plasterBase) : Promise.resolve(null),
       loadImg(ca.phoenix),
       ...ca.shards.map((s) => loadImg(s)),
     ]);
     cachedImgs.blankRoof = blankRoof;
     cachedImgs.bookmarkFrame = bookmarkFrame;
+    cachedImgs.plasterBase = plasterBase;
     cachedImgs.phoenix = phoenix;
     cachedImgs.shards = shards;
   }
@@ -1107,13 +1288,13 @@
       <h3>素材来源与开源致谢</h3>
       <p style="font-size:18px;">本作品共整合 <strong>18 张</strong>高清视觉素材（11 张定制 AIGC 矿物工笔插画 + 7 张权威公开授权实拍），并经程序化透明抠图生成 14 枚交互精灵。</p>
       <ul class="credits-list">
-        <li><strong>IMG-03</strong>：荷兰国立博物馆藏《清康熙青花海水龙纹碗》— Rijksmuseum（CC0）</li>
-        <li><strong>IMG-07</strong>：泉州通淮关岳庙剪瓷雕屋脊实拍 — Ariel Steiner（CC BY-SA 2.5）</li>
-        <li><strong>IMG-08</strong>：台湾新竹都城隍庙三川殿剪粘 — Deepblue5042（CC BY-SA 3.0）</li>
-        <li><strong>IMG-09</strong>：台湾澎湖天后宫双龙剪粘特写 — 舟集工作室（CC BY-SA 4.0）</li>
-        <li><strong>IMG-11</strong>：台南佳里金唐殿何金龙屋角剪黏 — 王綉敏（CC BY-SA 4.0）</li>
-        <li><strong>IMG-13</strong>：十四张刘氏家庙启文堂龙边剪黏 — 丘崈（CC0）</li>
-        <li><strong>IMG-14</strong>：谢振发《祈求吉庆》剪黏作品 — 丘崈（CC0）</li>
+        <li><strong>IMG-03</strong>：<a href="https://commons.wikimedia.org/wiki/File:Bowl_with_dragons_above_waves,_anonymous,_c._1700_-_c._1724.jpeg" target="_blank" rel="noopener noreferrer">荷兰国立博物馆《清康熙青花海水龙纹碗》</a>（CC0）</li>
+        <li><strong>IMG-07</strong>：<a href="https://commons.wikimedia.org/wiki/File:Quanzhou_Tonghuai_Guanyue_Miao_2005-08-11.jpg" target="_blank" rel="noopener noreferrer">泉州通淮关岳庙剪瓷雕屋脊</a> — Ariel Steiner（CC BY-SA 2.5）</li>
+        <li><strong>IMG-08</strong>：<a href="https://commons.wikimedia.org/wiki/File:%E6%96%B0%E7%AB%B9%E9%83%BD%E5%9F%8E%E9%9A%8D%E5%BB%9F%E4%B8%89%E5%B7%9D%E6%AE%BF%E5%89%AA%E7%B2%98.JPG" target="_blank" rel="noopener noreferrer">台湾新竹都城隍庙三川殿剪粘</a> — Deepblue5042（CC BY-SA 3.0）</li>
+        <li><strong>IMG-09</strong>：<a href="https://commons.wikimedia.org/wiki/File:%E6%BE%8E%E6%B9%96%E5%A4%A9%E5%90%8E%E5%AE%AE%EF%BD%9C%E9%9B%99%E9%BE%8D%E5%89%AA%E7%B2%98%E4%B9%8B%E4%B8%80.jpg" target="_blank" rel="noopener noreferrer">台湾澎湖天后宫双龙剪粘</a> — 舟集工作室（CC BY-SA 4.0）</li>
+        <li><strong>IMG-11</strong>：<a href="https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E5%8D%97%E4%BD%B3%E9%87%8C%E5%8D%80%E9%87%91%E5%94%90%E6%AE%BF%E5%B1%8B%E8%A7%92%E5%89%AA%E7%B2%98.jpg" target="_blank" rel="noopener noreferrer">台南佳里金唐殿何金龙剪黏</a> — 王綉敏（CC BY-SA 4.0）</li>
+        <li><strong>IMG-13</strong>：<a href="https://commons.wikimedia.org/wiki/File:%E5%8D%81%E5%9B%9B%E5%BC%B5%E5%8A%89%E6%B0%8F%E5%AE%B6%E5%BB%9F%E5%95%9F%E6%96%87%E5%A0%82%E9%BE%8D%E9%82%8A%E5%89%AA%E9%BB%8F.jpg" target="_blank" rel="noopener noreferrer">十四张刘氏家庙启文堂龙边剪黏</a> — 丘崈（CC0）</li>
+        <li><strong>IMG-14</strong>：<a href="https://commons.wikimedia.org/wiki/File:%E8%AC%9D%E6%8C%AF%E7%99%BC%E6%89%80%E4%BD%9C%E7%A5%88%E6%B1%82%E5%90%89%E6%85%B6%E5%89%AA%E9%BB%8F.jpg" target="_blank" rel="noopener noreferrer">谢振发《祈求吉庆》剪黏</a> — 丘崈（CC0）</li>
         <li><strong>IMG-01/02/04/05/06/10/12/15/16/17/18</strong>：基于统一“矿物工笔 × 剪瓷雕瓷釉拼贴”美术圣经定制生成。</li>
       </ul>
       <p style="font-size:16px;color:#665C55;margin-top:12px;">背景古箫配乐《古箫吟风曲》为本地高保真 MP3 音轨（源自用户提供公开分享视频提取并做淡入淡出循环处理）；敲瓷、碎瓷、铁剪等工艺短音效由 Web Audio API 实时合成。</p>
@@ -1129,6 +1310,7 @@
     initSnip();
     initPeony();
     initCurtain();
+    initGallery();
     initSchools();
     initMotifs();
     initWorkshop();

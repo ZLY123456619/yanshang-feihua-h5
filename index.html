@@ -96,13 +96,19 @@
             <p class="p01-lead">破彩瓷为骨 · 迎海风生花</p>
           </div>
 
-          <div class="p01-cta-wrap anim-item">
-            <button type="button" class="btn-primary pulse-glow" data-goto="2">
-              <span>叩启檐门</span>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-            <div class="swipe-hint">轻点启幕 · 伴一曲古箫入画</div>
+          <div class="p01-left-hint anim-item">
+            <span>轻点右下角按钮启幕 · 伴古箫入画</span>
           </div>
+          <button type="button" id="btn-home-next" class="home-corner-btn anim-item" data-goto="2" aria-label="单击播放下一页">
+            <span class="hcb-ornament" aria-hidden="true"></span>
+            <span class="hcb-label">
+              <strong>启幕 · 下一页</strong>
+              <small>进入海峡同脉</small>
+            </span>
+            <svg class="hcb-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="M13 5l7 7-7 7"/>
+            </svg>
+          </button>
         </section>
 
         <!-- ════════ P02：渡海 · 一脉相传 ════════ -->
@@ -146,9 +152,15 @@
             </div>
             <h3 id="map-card-title" class="map-card-title">轻触地图上的金色光点</h3>
             <p id="map-card-body" class="map-card-body">沿着古航道逐一探访泉州、漳州、台北与鹿港四处剪瓷雕 / 剪黏代表古庙，溯源两岸师承脉络。</p>
+            <div class="map-link-row">
+              <a id="map-card-link" class="ext-link-pill" href="https://baike.baidu.com/item/%E5%89%AA%E7%93%B7%E9%9B%95" target="_blank" rel="noopener noreferrer">🔗 查看「剪瓷雕」百科档案 ↗</a>
+            </div>
           </div>
 
-          <button type="button" class="next-fab" data-goto="3" aria-label="前往下一页">下一页 · 匠艺四宝 ↓</button>
+          <div class="page-nav-bar">
+            <button type="button" class="nav-btn prev" data-goto="1">‹ 返回主页</button>
+            <button type="button" class="nav-btn next" data-goto="3">下一页 · 匠艺四宝 ›</button>
+          </div>
         </section>
 
         <!-- ════════ P03：开箱 · 匠艺四宝 ════════ -->
@@ -203,7 +215,10 @@
             <span>“先以灰塑出形，再依器弧钳瓷，方能抗海峡台风咸雾百年不褪。”</span>
           </div>
 
-          <button type="button" class="next-fab" data-goto="4">亲手体验 · 指尖敲瓷 ↓</button>
+          <div class="page-nav-bar">
+            <button type="button" class="nav-btn prev" data-goto="2">‹ 上一页</button>
+            <button type="button" class="nav-btn next" data-goto="4">下一页 · 指尖敲瓷 ›</button>
+          </div>
         </section>
 
         <!-- ════════ P04：敲瓷 · 碎作繁花 ════════ -->
@@ -266,7 +281,10 @@
           </div>
 
           <div class="p04-footnote">藏品参考：荷兰国立博物馆 CC0《清康熙青花海水龙纹碗》</div>
-          <button type="button" class="next-fab" data-goto="5">跳过 / 下一步：巧手剪瓷 ↓</button>
+          <div class="page-nav-bar">
+            <button type="button" class="nav-btn prev" data-goto="3">‹ 上一页</button>
+            <button type="button" class="nav-btn next" data-goto="5">下一页 · 巧手剪瓷 ›</button>
+          </div>
         </section>
 
         <!-- ════════ P05：剪瓷 · 巧手裁弧 ════════ -->
@@ -308,30 +326,29 @@
             </div>
           </div>
 
-          <button type="button" class="next-fab" data-goto="6">下一步 · 灰塑生花 ↓</button>
+          <div class="page-nav-bar">
+            <button type="button" class="nav-btn prev" data-goto="4">‹ 上一页</button>
+            <button type="button" class="nav-btn next" data-goto="6">下一页 · 指尖擦除 ›</button>
+          </div>
         </section>
 
-        <!-- ════════ P06：嵌片 · 灰塑生花 ════════ -->
+        <!-- ════════ P06：嵌片 · 灰塑生花（真实 Canvas 涂抹擦除互动） ════════ -->
         <section class="page page-paper" data-page="6" id="p06">
           <div class="p06-header anim-item">
-            <div class="chap-badge">第二幕 · 嵌片成形</div>
+            <div class="chap-badge">互动 · 指尖擦除</div>
             <h2 class="sec-title">嵌片 · 灰塑生花</h2>
-            <p class="sec-desc">向右拖动滑竿，见证铜丝牡蛎灰塑素坯蜕变为彩瓷盛放牡丹</p>
+            <p class="sec-desc">用手指或鼠标涂抹擦除灰塑素坯，亲手揭开绚丽彩瓷牡丹</p>
           </div>
 
-          <!-- 同机位双态对比舞台 -->
-          <div class="peony-stage" id="peony-stage" data-lock-swipe="true">
-            <img src="assets/IMG-05_plaster_base.jpg" class="peony-layer" alt="灰塑起骨素坯态" draggable="false" />
-            <div class="peony-top-clip" id="peony-top-clip">
-              <img src="assets/IMG-06_peony_finished.jpg" class="peony-layer" alt="彩瓷牡丹盛放完成态" draggable="false" />
-            </div>
-            <div class="peony-divider" id="peony-divider">
-              <div class="peony-knob">⇆</div>
-            </div>
+          <!-- 底层盛放彩瓷牡丹 + 顶层 Canvas 灰塑素坯涂抹擦除层 -->
+          <div class="peony-stage erase-mode" id="peony-stage" data-lock-swipe="true">
+            <img src="assets/IMG-06_peony_finished.jpg" class="peony-layer" alt="彩瓷牡丹盛放完成态" draggable="false" />
+            <canvas id="peony-erase-canvas" class="peony-erase-canvas" width="560" height="700" aria-label="涂抹擦除灰塑素坯画布"></canvas>
+            <div class="erase-hint-pill" id="erase-hint-pill">☝ 在画布上涂抹擦除</div>
             <div class="peony-shimmer" id="peony-shimmer" aria-hidden="true"></div>
             <div class="peony-seal" id="peony-seal">艺成</div>
-            <span class="corner-label left">素坯灰塑</span>
-            <span class="corner-label right">彩瓷盛放</span>
+            <span class="corner-label left">素坯擦除层</span>
+            <span class="corner-label right">彩瓷盛放底图</span>
           </div>
 
           <div class="peony-controls" data-lock-swipe="true">
@@ -341,23 +358,32 @@
               <span class="s-pill" data-s="2">③ 逐瓣嵌瓷</span>
               <span class="s-pill" data-s="3">④ 釉彩盛放</span>
             </div>
-            <input id="peony-slider" class="styled-range" type="range" min="0" max="100" value="28" aria-label="拖动对比素坯与成品进度" />
+            <div class="erase-progress-track">
+              <div id="erase-progress-fill" class="erase-progress-fill"></div>
+            </div>
             <div class="range-caption">
-              <span>已嵌片进度：<strong id="peony-pct">28%</strong></span>
-              <span id="peony-status-msg">拖动至 100% 点亮「艺成」朱印</span>
+              <span>已擦除进度：<strong id="peony-pct">0%</strong></span>
+              <span id="peony-status-msg">涂抹达 65% 自动揭晓「艺成」朱印</span>
+            </div>
+            <div class="erase-btn-row">
+              <button type="button" class="btn-outline-xs" id="btn-reset-erase">重新擦除</button>
+              <button type="button" class="btn-primary-xs" id="btn-reveal-erase">一键揭晓</button>
             </div>
           </div>
 
-          <button type="button" class="next-fab" data-goto="7">第三幕 · 双岸飞檐实拍对照 ↓</button>
+          <div class="page-nav-bar">
+            <button type="button" class="nav-btn prev" data-goto="5">‹ 上一页</button>
+            <button type="button" class="nav-btn next" data-goto="7">下一页 · 图片对比 ›</button>
+          </div>
         </section>
 
-        <!-- ════════ P07：对照 · 双岸飞檐（实景卷帘核心页） ════════ -->
+        <!-- ════════ P07：对照 · 双岸飞檐（图片对比 + 弹出画廊触发） ════════ -->
         <section class="page page-paper" data-page="7" id="p07">
           <div class="paper-border-deco" aria-hidden="true"></div>
           <div class="p07-header anim-item">
-            <div class="chap-badge">第三幕 · 实证同源</div>
+            <div class="chap-badge">互动 · 图片对比 &amp; 弹出画廊</div>
             <h2 class="sec-title">对照 · 双岸飞檐</h2>
-            <p class="sec-desc">左右拖动卷帘，对比两岸真实古庙屋脊的同脉结构与彩瓷风韵</p>
+            <p class="sec-desc">左右拖动卷帘对比两岸古庙实拍，点击按钮弹出 6 幅真迹画廊</p>
           </div>
 
           <!-- 真实古建双幅卷帘对比 -->
@@ -408,8 +434,16 @@
             <strong>称谓演变：</strong>闽南称“剪瓷雕”，凸显“以剪代刀、雕瓷成景”；渡海入台后称“剪黏”，点出“先剪瓷片、再黏灰胎”的工序精髓——名称虽异，实为同一门手艺。
           </div>
 
-          <div class="p07-source-note">实拍授权：Wikimedia Commons（CC BY-SA 2.5 / 3.0 / 4.0）</div>
-          <button type="button" class="next-fab" data-goto="8">下一步 · 戏曲牌头与流派辨析 ↓</button>
+          <div class="p07-gallery-cta">
+            <button type="button" class="btn-gallery-open" id="btn-open-gallery" data-gallery-start="0">
+              <span>🖼 点击触发画廊 · 赏 6 幅两岸剪瓷雕/剪黏真迹</span>
+            </button>
+          </div>
+          <div class="p07-source-note">实拍授权：Wikimedia Commons（CC0 / CC BY-SA 2.5 / 3.0 / 4.0）</div>
+          <div class="page-nav-bar">
+            <button type="button" class="nav-btn prev" data-goto="6">‹ 上一页</button>
+            <button type="button" class="nav-btn next" data-goto="8">下一页 · 流派辨析 ›</button>
+          </div>
         </section>
 
         <!-- ════════ P08：辨析 · 同艺异彩 ════════ -->
@@ -441,9 +475,20 @@
               <span class="seal-mini">共源</span>
               <span>同一铁线骨胎 · 同一牡蛎灰浆 · 同一吉庆戏曲母题</span>
             </div>
+
+            <div class="ext-links-block">
+              <span class="ext-block-title">互动 · 权威超链接延伸阅读</span>
+              <div class="ext-links-grid">
+                <a class="ext-link-btn" href="https://www.ihchina.cn/" target="_blank" rel="noopener noreferrer">中国非物质文化遗产网 ↗</a>
+                <a class="ext-link-btn alt" href="https://baike.baidu.com/item/%E5%89%AA%E7%93%B7%E9%9B%95" target="_blank" rel="noopener noreferrer">百度百科 · 剪瓷雕档案 ↗</a>
+              </div>
+            </div>
           </div>
 
-          <button type="button" class="next-fab" data-goto="9">下一步 · 檐上祥瑞解码 ↓</button>
+          <div class="page-nav-bar">
+            <button type="button" class="nav-btn prev" data-goto="7">‹ 上一页</button>
+            <button type="button" class="nav-btn next" data-goto="9">下一页 · 檐上祥瑞 ›</button>
+          </div>
         </section>
 
         <!-- ════════ P09：解读 · 檐上祥瑞（3D 翻转图鉴） ════════ -->
@@ -532,7 +577,10 @@
             </div>
           </div>
 
-          <button type="button" class="next-fab" data-goto="10">第四幕 · 亲手装饰我的燕尾脊 ↓</button>
+          <div class="page-nav-bar">
+            <button type="button" class="nav-btn prev" data-goto="8">‹ 上一页</button>
+            <button type="button" class="nav-btn next" data-goto="10">下一页 · 饰我飞檐 ›</button>
+          </div>
         </section>
 
         <!-- ════════ P10：工坊 · 饰我飞檐（DIY 核心高潮） ════════ -->
@@ -577,8 +625,9 @@
             </div>
             <div class="tray-grid" id="tray-grid"></div>
             <div class="workshop-actions">
-              <button type="button" class="btn-outline-sm" id="btn-clear-roof">清空重来</button>
-              <button type="button" class="btn-primary-sm wide" id="btn-finish-roof">定格我的飞檐 →</button>
+              <button type="button" class="btn-outline-sm" data-goto="9">‹ 上一页</button>
+              <button type="button" class="btn-outline-sm" id="btn-clear-roof">清空</button>
+              <button type="button" class="btn-primary-sm wide" id="btn-finish-roof">定格飞檐 →</button>
             </div>
           </div>
         </section>
@@ -608,6 +657,7 @@
               <span id="lantern-label">轻点 · 同点双岸灯火</span>
             </button>
             <button type="button" class="btn-gold-cta" id="btn-to-bookmark" data-goto="12">领取专属「檐上吉兆」藏书票 →</button>
+            <button type="button" class="btn-night-back" data-goto="10">‹ 返回上一页 · 再调飞檐</button>
           </div>
         </section>
 
@@ -652,12 +702,39 @@
         </div>
       </div>
 
+      <!-- 专属弹出式 6 图交互画廊 Lightbox -->
+      <div id="gallery-modal" class="gallery-modal" role="dialog" aria-modal="true" aria-hidden="true" data-lock-swipe="true">
+        <div class="gallery-backdrop" data-close-gallery="true"></div>
+        <div class="gallery-shell">
+          <div class="gallery-topbar">
+            <div>
+              <div class="gallery-heading">两岸剪瓷雕 · 剪黏实拍画廊</div>
+              <div class="gallery-counter" id="gallery-counter">01 / 06</div>
+            </div>
+            <button type="button" class="icon-close" id="btn-close-gallery" aria-label="关闭画廊">×</button>
+          </div>
+          <div class="gallery-stage" id="gallery-stage">
+            <button type="button" class="gal-arrow prev" id="gal-prev" aria-label="上一幅">‹</button>
+            <img id="gal-main-img" class="gal-main-img" src="assets/IMG-07_ref_quanzhou_guanyue.jpg" alt="" />
+            <button type="button" class="gal-arrow next" id="gal-next" aria-label="下一幅">›</button>
+          </div>
+          <div class="gallery-caption">
+            <div class="gal-cap-top">
+              <strong id="gal-title"></strong>
+              <span id="gal-license" class="gal-lic"></span>
+            </div>
+            <p id="gal-desc"></p>
+          </div>
+          <div class="gallery-thumbs" id="gallery-thumbs"></div>
+        </div>
+      </div>
+
       <!-- 轻提示 Toast -->
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
     </main>
 
     <div class="desktop-side-tip right-tip" aria-hidden="true">
-      <span>支持鼠标拖拽 / 滚轮 / ↑↓ 键翻页</span>
+      <span>已禁止滑动翻页 · 请点击按钮或目录翻页</span>
       <span>640 × 1260 标准竖屏画布</span>
     </div>
   </div>

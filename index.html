@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>《檐上飞花》闽台剪瓷雕与剪黏同源工艺交互图鉴</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 开屏加载过渡 -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-crest">
+        <img src="assets/sprites/shard_03.png" alt="" class="spin-petal" />
+      </div>
+      <div class="preloader-title">檐上飞花</div>
+      <div class="preloader-sub">闽台剪瓷雕 · 剪黏同源工艺图鉴</div>
+      <div class="preloader-bar"><div id="preloader-fill" class="preloader-fill"></div></div>
+      <div id="preloader-pct" class="preloader-pct">正在铺展宣纸画卷…</div>
+    </div>
+  </div>
+
+  <!-- 外层自适应壳（桌面端优雅居中展示，移动端全屏） -->
+  <div id="viewport-shell">
+    <div class="desktop-side-tip left-tip" aria-hidden="true">
+      <span class="tip-vertical">闽南剪瓷雕 · 台湾剪黏</span>
+      <span class="tip-seal">同源</span>
+    </div>
+
+    <!-- 固定逻辑画布 640×1260px，JS 等比缩放 -->
+    <main id="stage" aria-label="檐上飞花交互H5舞台">
+      <!-- 顶部全局进度条 -->
+      <div class="top-progress-wrap">
+        <div id="top-progress" class="top-progress"></div>
+      </div>
+
+      <!-- 全局 HUD 导航 -->
+      <header class="hud-bar">
+        <button id="btn-toc" class="hud-pill" type="button" aria-label="打开页面目录">
+          <span class="hud-dot"></span>
+          <span id="hud-page-label">01 / 12 · 目录</span>
+        </button>
+        <button id="btn-audio" class="hud-audio" type="button" aria-label="切换背景音乐与音效" title="开启/关闭音效">
+          <span class="wave w1"></span>
+          <span class="wave w2"></span>
+          <span class="wave w3"></span>
+        </button>
+      </header>
+
+      <!-- 目录快跳抽屉 -->
+      <aside id="toc-drawer" class="toc-drawer" aria-hidden="true">
+        <div class="toc-backdrop" data-close-toc="true"></div>
+        <div class="toc-panel">
+          <div class="toc-header">
+            <div>
+              <div class="toc-title">画卷目录</div>
+              <div class="toc-sub">四幕十二页 · 点击直达任意章节</div>
+            </div>
+            <button id="btn-close-toc" class="icon-close" type="button" aria-label="关闭目录">×</button>
+          </div>
+          <div id="toc-list" class="toc-list"></div>
+          <div class="toc-footer">
+            <button type="button" class="mini-link-btn" id="btn-toc-credits">素材来源与开源致谢</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 12 页舞台容器 -->
+      <div id="pages-track" class="pages-track">
+
+        <!-- ════════ P01：封面 · 檐上惊鸿 ════════ -->
+        <section class="page active" data-page="1" id="p01">
+          <img class="bg-full p01-bg" src="assets/IMG-01_cover_roof.jpg" alt="彩瓷双凤燕尾脊封面" />
+          <div class="p01-mist-top"></div>
+
+          <!-- 前景漂浮碎瓷微粒 -->
+          <div class="floating-shards" aria-hidden="true">
+            <img src="assets/sprites/shard_01.png" class="f-shard fs1" alt="" />
+            <img src="assets/sprites/shard_03.png" class="f-shard fs2" alt="" />
+            <img src="assets/sprites/shard_05.png" class="f-shard fs3" alt="" />
+            <img src="assets/sprites/shard_07.png" class="f-shard fs4" alt="" />
+            <img src="assets/sprites/shard_09.png" class="f-shard fs5" alt="" />
+            <img src="assets/sprites/shard_11.png" class="f-shard fs6" alt="" />
+          </div>
+
+          <div class="p01-hero-copy anim-item">
+            <div class="p01-eyebrow">闽台同源非遗 · 融媒体交互图鉴</div>
+            <div class="p01-title-lockup">
+              <h1 class="p01-title-vert">檐上飞花</h1>
+              <div class="p01-side-col">
+                <span class="seal-stamp">同源</span>
+                <p class="p01-sub-vert">闽南剪瓷雕与台湾剪黏</p>
+              </div>
+            </div>
+            <p class="p01-lead">破彩瓷为骨 · 迎海风生花</p>
+          </div>
+
+          <div class="p01-cta-wrap anim-item">
+            <button type="button" class="btn-primary pulse-glow" data-goto="2">
+              <span>叩启檐门</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <div class="swipe-hint">上滑或轻点开启 · 建议开启右上音效体验更佳</div>
+          </div>
+        </section>
+
+        <!-- ════════ P02：渡海 · 一脉相传 ════════ -->
+        <section class="page" data-page="2" id="p02">
+          <img class="bg-full" src="assets/IMG-02_strait_map.jpg" alt="青花水墨风台湾海峡工艺渡海地图" />
+          <div class="p02-header anim-item">
+            <div class="chap-badge">第一幕 · 入画溯源</div>
+            <h2 class="sec-title">渡海 · 一脉相传</h2>
+            <p class="sec-desc">明清以降，泉漳匠师携彩瓷碗与铁剪渡海，在两岸筑起同一道彩瓷飞檐</p>
+          </div>
+
+          <!-- 航线 SVG 与两岸热区 -->
+          <div class="map-overlay" data-lock-swipe="true">
+            <svg class="strait-route-svg" viewBox="0 0 640 1260" fill="none" aria-hidden="true">
+              <path id="route-path-1" class="route-dash" d="M 188 535 Q 320 510 470 500" />
+              <path id="route-path-2" class="route-dash delay" d="M 162 678 Q 305 645 438 665" />
+            </svg>
+
+            <button type="button" class="map-pin" data-site="quanzhou" style="left: 178px; top: 530px;">
+              <span class="pin-ring"></span><span class="pin-core"></span>
+              <span class="pin-label left">泉州关岳庙</span>
+            </button>
+            <button type="button" class="map-pin" data-site="zhangzhou" style="left: 156px; top: 682px;">
+              <span class="pin-ring"></span><span class="pin-core"></span>
+              <span class="pin-label left">漳州东山庙</span>
+            </button>
+            <button type="button" class="map-pin pin-tw" data-site="taipei" style="left: 472px; top: 495px;">
+              <span class="pin-ring"></span><span class="pin-core"></span>
+              <span class="pin-label right">台北保安宫</span>
+            </button>
+            <button type="button" class="map-pin pin-tw" data-site="lukang" style="left: 432px; top: 668px;">
+              <span class="pin-ring"></span><span class="pin-core"></span>
+              <span class="pin-label right">鹿港龙山寺</span>
+            </button>
+          </div>
+
+          <div class="p02-bottom-card" id="map-info-card" data-lock-swipe="true">
+            <div class="map-card-top">
+              <span id="map-card-tag" class="tag-pill">海峡坐标 · 点击探访</span>
+              <span id="map-progress" class="map-progress">已探访 0 / 4</span>
+            </div>
+            <h3 id="map-card-title" class="map-card-title">轻触地图上的金色光点</h3>
+            <p id="map-card-body" class="map-card-body">沿着古航道逐一探访泉州、漳州、台北与鹿港四处剪瓷雕 / 剪黏代表古庙，溯源两岸师承脉络。</p>
+          </div>
+
+          <button type="button" class="next-fab" data-goto="3" aria-label="前往下一页">下一页 · 匠艺四宝 ↓</button>
+        </section>
+
+        <!-- ════════ P03：开箱 · 匠艺四宝 ════════ -->
+        <section class="page page-paper" data-page="3" id="p03">
+          <div class="paper-border-deco" aria-hidden="true"></div>
+          <div class="p03-header anim-item">
+            <div class="chap-badge">第二幕 · 识艺手作</div>
+            <h2 class="sec-title">开箱 · 匠艺四宝</h2>
+            <p class="sec-desc">轻触任意器物卡片，揭开高悬檐顶的彩瓷营造密码</p>
+          </div>
+
+          <div class="tools-grid anim-item" data-lock-swipe="true">
+            <button type="button" class="tool-card" data-tool="bowl">
+              <div class="tool-img-box">
+                <img src="assets/IMG-03_ref_blue_white_bowl.jpg" class="photo-warm" alt="选瓷 · 清康熙青花海水龙纹瓷碗" />
+                <span class="tool-num">壹</span>
+              </div>
+              <div class="tool-name">选瓷 · 薄釉青花</div>
+              <div class="tool-sub">清代民窑薄碗 · 脆而韧</div>
+            </button>
+
+            <button type="button" class="tool-card" data-tool="shears">
+              <div class="tool-img-box">
+                <img src="assets/IMG-04_cutting_shears.jpg" alt="钳剪 · 传统锻铁弯口瓷剪" />
+                <span class="tool-num">贰</span>
+              </div>
+              <div class="tool-name">钳剪 · 弯口铁剪</div>
+              <div class="tool-sub">依碗弧修剪 · 片片贴骨</div>
+            </button>
+
+            <button type="button" class="tool-card" data-tool="plaster">
+              <div class="tool-img-box">
+                <img src="assets/IMG-05_plaster_base.jpg" alt="灰塑 · 铜丝骨架与牡蛎壳灰" />
+                <span class="tool-num">叁</span>
+              </div>
+              <div class="tool-name">塑骨 · 牡蛎壳灰</div>
+              <div class="tool-sub">铁线扎骨架 · 防潮抗风</div>
+            </button>
+
+            <button type="button" class="tool-card" data-tool="palette">
+              <div class="tool-img-box">
+                <img src="assets/IMG-17_ceramic_shards_pack.jpg" alt="彩釉 · 五彩釉色瓷片搭配" />
+                <span class="tool-num">肆</span>
+              </div>
+              <div class="tool-name">彩釉 · 分色配片</div>
+              <div class="tool-sub">青花红釉翠叶 · 历经百年</div>
+            </button>
+          </div>
+
+          <div class="p03-tip-strip anim-item">
+            <span class="seal-mini">匠训</span>
+            <span>“先以灰塑出形，再依器弧钳瓷，方能抗海峡台风咸雾百年不褪。”</span>
+          </div>
+
+          <button type="button" class="next-fab" data-goto="4">亲手体验 · 指尖敲瓷 ↓</button>
+        </section>
+
+        <!-- ════════ P04：敲瓷 · 碎作繁花 ════════ -->
+        <section class="page page-paper" data-page="4" id="p04">
+          <div class="paper-border-deco" aria-hidden="true"></div>
+          <div class="p04-header anim-item">
+            <div class="chap-badge">第二幕 · 破而后立</div>
+            <h2 class="sec-title">敲瓷 · 碎作繁花</h2>
+            <p class="sec-desc">轻叩清代青花瓷碗 3 次，体验“化整为零、碎瓷成艺”的开片瞬间</p>
+          </div>
+
+          <!-- 叩击进度瓷珠 -->
+          <div class="tap-beads" id="tap-beads">
+            <span class="bead" data-b="1"></span>
+            <span class="bead" data-b="2"></span>
+            <span class="bead" data-b="3"></span>
+            <span id="tap-count-label" class="bead-label">叩击进度 0 / 3</span>
+          </div>
+
+          <!-- 敲瓷互动台 -->
+          <div class="bowl-arena" id="bowl-arena" data-lock-swipe="true">
+            <div class="arena-halo"></div>
+            <div class="arena-table"></div>
+            <div id="tap-ripple-layer" class="tap-ripple-layer"></div>
+
+            <!-- 完整瓷碗（支持裂纹叠加 & 第3击飞散） -->
+            <button type="button" id="bowl-btn" class="bowl-btn" aria-label="点击敲击青花瓷碗">
+              <div id="bowl-visual" class="bowl-visual">
+                <img src="assets/sprites/bowl_cutout.png" alt="清康熙青花海水龙纹碗" class="bowl-img" draggable="false" />
+                <!-- SVG 裂纹层 1 & 2 -->
+                <svg id="bowl-cracks" class="bowl-cracks" viewBox="0 0 460 260" fill="none" aria-hidden="true">
+                  <g class="crack-stage-1">
+                    <path d="M 225 48 L 210 92 L 238 134 L 222 186 L 235 232" stroke="#1F4E79" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M 210 92 L 172 118 L 154 106" stroke="#1F4E79" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M 238 134 L 274 148" stroke="#1F4E79" stroke-width="1.7" stroke-linecap="round"/>
+                  </g>
+                  <g class="crack-stage-2">
+                    <path d="M 140 52 L 158 98 L 128 148 L 150 198" stroke="#2C2623" stroke-width="2.1" stroke-linecap="round"/>
+                    <path d="M 318 46 L 298 96 L 328 142 L 292 188" stroke="#2C2623" stroke-width="2.1" stroke-linecap="round"/>
+                    <path d="M 172 118 L 238 134 L 298 96" stroke="#B83B2A" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+                    <path d="M 158 98 L 210 92" stroke="#1F4E79" stroke-width="1.5"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="bowl-tap-prompt" id="bowl-tap-prompt">轻叩碗身</div>
+            </button>
+
+            <!-- 第3击迸发 12 枚真实透明瓷片花环 -->
+            <div id="shard-burst-layer" class="shard-burst-layer" aria-hidden="true"></div>
+
+            <!-- 绽放后语录 -->
+            <div id="shatter-quote" class="shatter-quote" aria-live="polite">
+              <div class="quote-line">破旧立新，碎瓷皆可成花</div>
+              <div class="quote-sub">每一道釉面裂痕，都是重塑飞檐祥瑞的起点</div>
+              <div class="quote-actions">
+                <button type="button" class="btn-outline-sm" id="btn-reset-bowl">重新敲瓷</button>
+                <button type="button" class="btn-primary-sm" data-goto="5">下一步：巧手剪瓷 →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="p04-footnote">藏品参考：荷兰国立博物馆 CC0《清康熙青花海水龙纹碗》</div>
+          <button type="button" class="next-fab" data-goto="5">跳过 / 下一步：巧手剪瓷 ↓</button>
+        </section>
+
+        <!-- ════════ P05：剪瓷 · 巧手裁弧 ════════ -->
+        <section class="page page-paper" data-page="5" id="p05">
+          <img class="bg-full p05-bg" src="assets/IMG-04_cutting_shears.jpg" alt="匠人弯口铁剪修剪瓷片" />
+          <div class="p05-top-scrim"></div>
+          <div class="p05-header anim-item">
+            <div class="chap-badge">第二幕 · 巧手裁弧</div>
+            <h2 class="sec-title">剪瓷 · 因弧就势</h2>
+            <p class="sec-desc">取碗不同弧位，一剪裁出花瓣、龙鳞与翠叶</p>
+          </div>
+
+          <!-- 弹出放大镜微距赏析卡 -->
+          <div class="p05-magnifier" id="p05-magnifier" data-lock-swipe="true">
+            <div class="mag-img-wrap">
+              <img id="mag-img" src="assets/sprites/shard_03.png" alt="瓷片微距标本" />
+            </div>
+            <div class="mag-text">
+              <div class="mag-title" id="mag-title">碗腹深弧 → 胭脂牡丹瓣</div>
+              <p class="mag-desc" id="mag-desc">利用瓷碗腹部天然圆鼓弧度，弯口铁剪沿釉边逐小口啃剪，嵌上屋脊便自带饱满立体光影。</p>
+            </div>
+          </div>
+
+          <div class="p05-tray" data-lock-swipe="true">
+            <div class="tray-hint">轻触选择要裁取的瓷片部位（伴清脆铁剪音效）</div>
+            <div class="snip-tabs">
+              <button type="button" class="snip-tab active" data-snip="petal">
+                <img src="assets/sprites/shard_03.png" alt="" />
+                <span>牡丹花瓣</span>
+              </button>
+              <button type="button" class="snip-tab" data-snip="scale">
+                <img src="assets/sprites/shard_07.png" alt="" />
+                <span>描金龙鳞</span>
+              </button>
+              <button type="button" class="snip-tab" data-snip="leaf">
+                <img src="assets/sprites/shard_05.png" alt="" />
+                <span>孔雀翠叶</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="next-fab" data-goto="6">下一步 · 灰塑生花 ↓</button>
+        </section>
+
+        <!-- ════════ P06：嵌片 · 灰塑生花 ════════ -->
+        <section class="page page-paper" data-page="6" id="p06">
+          <div class="p06-header anim-item">
+            <div class="chap-badge">第二幕 · 嵌片成形</div>
+            <h2 class="sec-title">嵌片 · 灰塑生花</h2>
+            <p class="sec-desc">向右拖动滑竿，见证铜丝牡蛎灰塑素坯蜕变为彩瓷盛放牡丹</p>
+          </div>
+
+          <!-- 同机位双态对比舞台 -->
+          <div class="peony-stage" id="peony-stage" data-lock-swipe="true">
+            <img src="assets/IMG-05_plaster_base.jpg" class="peony-layer" alt="灰塑起骨素坯态" draggable="false" />
+            <div class="peony-top-clip" id="peony-top-clip">
+              <img src="assets/IMG-06_peony_finished.jpg" class="peony-layer" alt="彩瓷牡丹盛放完成态" draggable="false" />
+            </div>
+            <div class="peony-divider" id="peony-divider">
+              <div class="peony-knob">⇆</div>
+            </div>
+            <div class="peony-shimmer" id="peony-shimmer" aria-hidden="true"></div>
+            <div class="peony-seal" id="peony-seal">艺成</div>
+            <span class="corner-label left">素坯灰塑</span>
+            <span class="corner-label right">彩瓷盛放</span>
+          </div>
+
+          <div class="peony-controls" data-lock-swipe="true">
+            <div class="stage-pills" id="stage-pills">
+              <span class="s-pill active" data-s="0">① 铜丝扎骨</span>
+              <span class="s-pill" data-s="1">② 灰塑塑形</span>
+              <span class="s-pill" data-s="2">③ 逐瓣嵌瓷</span>
+              <span class="s-pill" data-s="3">④ 釉彩盛放</span>
+            </div>
+            <input id="peony-slider" class="styled-range" type="range" min="0" max="100" value="28" aria-label="拖动对比素坯与成品进度" />
+            <div class="range-caption">
+              <span>已嵌片进度：<strong id="peony-pct">28%</strong></span>
+              <span id="peony-status-msg">拖动至 100% 点亮「艺成」朱印</span>
+            </div>
+          </div>
+
+          <button type="button" class="next-fab" data-goto="7">第三幕 · 双岸飞檐实拍对照 ↓</button>
+        </section>
+
+        <!-- ════════ P07：对照 · 双岸飞檐（实景卷帘核心页） ════════ -->
+        <section class="page page-paper" data-page="7" id="p07">
+          <div class="paper-border-deco" aria-hidden="true"></div>
+          <div class="p07-header anim-item">
+            <div class="chap-badge">第三幕 · 实证同源</div>
+            <h2 class="sec-title">对照 · 双岸飞檐</h2>
+            <p class="sec-desc">左右拖动卷帘，对比两岸真实古庙屋脊的同脉结构与彩瓷风韵</p>
+          </div>
+
+          <!-- 真实古建双幅卷帘对比 -->
+          <div class="curtain-frame" id="curtain-frame" data-lock-swipe="true">
+            <div class="curtain-box" id="curtain-box">
+              <!-- 右岸底层：台湾新竹都城隍庙 -->
+              <img src="assets/IMG-08_ref_hsinchu_chenghuang.jpg" class="curtain-img photo-warm" alt="台湾新竹都城隍庙三川殿剪粘" draggable="false" />
+              <!-- 左岸上层裁切：福建泉州通淮关岳庙 -->
+              <div class="curtain-left-clip" id="curtain-left-clip">
+                <img src="assets/IMG-07_ref_quanzhou_guanyue.jpg" class="curtain-img photo-warm" alt="福建泉州通淮关岳庙剪瓷雕" draggable="false" />
+              </div>
+
+              <div class="curtain-bar" id="curtain-bar">
+                <button type="button" class="curtain-handle" aria-label="拖动卷帘对比两岸屋脊">◀ 滑移 ▶</button>
+              </div>
+
+              <div class="curtain-tag tag-left">
+                <strong>闽南 · 剪瓷雕</strong>
+                <span>泉州通淮关岳庙</span>
+              </div>
+              <div class="curtain-tag tag-right">
+                <strong>台湾 · 剪黏</strong>
+                <span>新竹都城隍庙三川殿</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 同源实证 3 按钮 -->
+          <div class="evidence-row" data-lock-swipe="true">
+            <button type="button" class="ev-card active" data-ev="ridge">
+              <span class="ev-idx">实证①</span>
+              <strong>燕尾翘脊弧</strong>
+              <span class="ev-sub">共承闽南飞檐制式</span>
+            </button>
+            <button type="button" class="ev-card" data-ev="dragon">
+              <span class="ev-idx">实证②</span>
+              <strong>双龙护珠构图</strong>
+              <span class="ev-sub">脊顶中轴对称布局</span>
+            </button>
+            <button type="button" class="ev-card ev-highlight" data-ev="penghu">
+              <span class="ev-idx">特写🔍</span>
+              <strong>澎湖双龙微距</strong>
+              <span class="ev-sub">点开看绿釉龙鳞</span>
+            </button>
+          </div>
+
+          <div class="ev-detail-box" id="ev-detail-box">
+            <strong>称谓演变：</strong>闽南称“剪瓷雕”，凸显“以剪代刀、雕瓷成景”；渡海入台后称“剪黏”，点出“先剪瓷片、再黏灰胎”的工序精髓——名称虽异，实为同一门手艺。
+          </div>
+
+          <div class="p07-source-note">实拍授权：Wikimedia Commons（CC BY-SA 2.5 / 3.0 / 4.0）</div>
+          <button type="button" class="next-fab" data-goto="8">下一步 · 戏曲牌头与流派辨析 ↓</button>
+        </section>
+
+        <!-- ════════ P08：辨析 · 同艺异彩 ════════ -->
+        <section class="page page-paper" data-page="8" id="p08">
+          <img class="p08-hero-img" src="assets/IMG-10_opera_figures.jpg" alt="屋檐戏曲人物剪瓷雕牌头" />
+          <div class="p08-header anim-item">
+            <div class="chap-badge">第三幕 · 流变考据</div>
+            <h2 class="sec-title">辨析 · 同艺异彩</h2>
+          </div>
+
+          <div class="p08-sheet" data-lock-swipe="true">
+            <div class="p08-ref-row" id="btn-open-jintang">
+              <img src="assets/IMG-11_ref_jintang_jiannian.jpg" class="photo-warm" alt="台南佳里金唐殿何金龙屋角剪黏" />
+              <div class="p08-ref-meta">
+                <div class="ref-tag">名匠实拍 · 点击放大</div>
+                <h3>台南佳里金唐殿 · 何金龙剪黏</h3>
+                <p>潮汕与泉漳名匠渡海授艺，发展出色彩更艳丽、动作更具戏剧张力的台湾屋角龙虎与戏曲牌头。</p>
+              </div>
+            </div>
+
+            <div class="school-tabs">
+              <button type="button" class="school-tab active" data-school="minnan">闽南 · 剪瓷雕源流</button>
+              <button type="button" class="school-tab" data-school="taiwan">台湾 · 剪黏匠派</button>
+            </div>
+
+            <div class="school-panel" id="school-panel"></div>
+
+            <div class="common-gene-bar">
+              <span class="seal-mini">共源</span>
+              <span>同一铁线骨胎 · 同一牡蛎灰浆 · 同一吉庆戏曲母题</span>
+            </div>
+          </div>
+
+          <button type="button" class="next-fab" data-goto="9">下一步 · 檐上祥瑞解码 ↓</button>
+        </section>
+
+        <!-- ════════ P09：解读 · 檐上祥瑞（3D 翻转图鉴） ════════ -->
+        <section class="page page-paper" data-page="9" id="p09">
+          <div class="paper-border-deco" aria-hidden="true"></div>
+          <div class="p09-header anim-item">
+            <div class="chap-badge">第三幕 · 纹样密码</div>
+            <h2 class="sec-title">解读 · 檐上祥瑞</h2>
+            <p class="sec-desc">轻触卡片翻面读懂吉祥暗语，为下一页饰脊积蓄灵感</p>
+          </div>
+
+          <div class="motif-stage" data-lock-swipe="true">
+            <div class="motif-track" id="motif-track">
+              <!-- Card 1 -->
+              <div class="flip-card active-card" data-idx="0">
+                <div class="flip-inner">
+                  <div class="flip-front">
+                    <img src="assets/IMG-12_motif_phoenix.jpg" alt="凤栖牡丹剪瓷雕" />
+                    <div class="motif-caption">
+                      <span class="motif-badge">AIGC 浮雕复刻</span>
+                      <h3>凤栖牡丹 · 富贵长春</h3>
+                      <p>点击翻面解读寓意 ↻</p>
+                    </div>
+                  </div>
+                  <div class="flip-back">
+                    <span class="seal-stamp sm">吉庆</span>
+                    <h3>凤栖牡丹</h3>
+                    <div class="motif-proverb">“丹凤朝阳栖玉树，花开富贵映朱檐”</div>
+                    <p class="motif-exp">闽台大厝与妈祖宫庙最常见的中心脊饰。孔雀绿釉裁凤羽、胭脂红碗嵌花瓣，寓意家宅和美、福寿绵长，亦象征海外游子念归故里。</p>
+                    <div class="motif-tip">可在下一页「饰我飞檐」中作为主景饰件放置！</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="flip-card" data-idx="1">
+                <div class="flip-inner">
+                  <div class="flip-front">
+                    <img src="assets/IMG-13_ref_liushi_dragon.jpg" class="photo-warm" alt="十四张刘氏家庙启文堂龙边剪黏" />
+                    <div class="motif-caption">
+                      <span class="motif-badge cc">实拍 · CC0 馆藏</span>
+                      <h3>苍龙清供 · 启文护宅</h3>
+                      <p>点击翻面解读寓意 ↻</p>
+                    </div>
+                  </div>
+                  <div class="flip-back">
+                    <span class="seal-stamp sm indigo">镇宅</span>
+                    <h3>苍龙清供（刘氏家庙）</h3>
+                    <div class="motif-proverb">“龙腾云起守家庙，瓶供清花佑子孙”</div>
+                    <p class="motif-exp">摄于台湾新北十四张刘氏家庙启文堂龙边墙堵。升腾祥龙旁配插花清供宝瓶，寓“平安（瓶）富贵、人才辈出”，与闽南宗祠龙堵形制如出一辙。</p>
+                    <div class="motif-tip">授权来源：Wikimedia Commons · 摄影 丘崈（CC0）</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="flip-card" data-idx="2">
+                <div class="flip-inner">
+                  <div class="flip-front">
+                    <img src="assets/IMG-14_ref_qiyou_jiqing.jpg" class="photo-warm" alt="谢振发所作祈求吉庆剪黏" />
+                    <div class="motif-caption">
+                      <span class="motif-badge cc">实拍 · CC0 名作</span>
+                      <h3>祈求吉庆 · 谐音密码</h3>
+                      <p>点击翻面解读寓意 ↻</p>
+                    </div>
+                  </div>
+                  <div class="flip-back">
+                    <span class="seal-stamp sm teal">谐音</span>
+                    <h3>祈求吉庆（谢振发作）</h3>
+                    <div class="motif-proverb">“旗球在左，戟磬在右，合读祈求吉庆”</div>
+                    <p class="motif-exp">闽台剪瓷雕极擅运用汉字谐音：童子/武将手执军旗（祈）、绣球（求）、方天画戟（吉）、古磬（庆），在屋宇门堵间寄托朴素热忱的祝福。</p>
+                    <div class="motif-tip">授权来源：Wikimedia Commons · 摄影 丘崈（CC0）</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="motif-nav">
+              <button type="button" class="nav-round" id="motif-prev" aria-label="上一张纹样">‹</button>
+              <div class="motif-dots" id="motif-dots">
+                <span class="dot active" data-d="0"></span>
+                <span class="dot" data-d="1"></span>
+                <span class="dot" data-d="2"></span>
+              </div>
+              <button type="button" class="nav-round" id="motif-next" aria-label="下一张纹样">›</button>
+            </div>
+          </div>
+
+          <button type="button" class="next-fab" data-goto="10">第四幕 · 亲手装饰我的燕尾脊 ↓</button>
+        </section>
+
+        <!-- ════════ P10：工坊 · 饰我飞檐（DIY 核心高潮） ════════ -->
+        <section class="page page-paper" data-page="10" id="p10">
+          <div class="p10-header">
+            <div class="p10-title-row">
+              <div>
+                <div class="chap-badge">第四幕 · 创艺工坊</div>
+                <h2 class="sec-title sm">工坊 · 饰我飞檐</h2>
+              </div>
+              <button type="button" class="btn-ghost-xs" id="btn-preset-roof">推荐经典格局</button>
+            </div>
+            <p class="sec-desc sm">点击或拖入彩瓷饰件装点燕尾脊，可自由拖拽、缩放与旋转</p>
+          </div>
+
+          <!-- 屋脊互动合成舞台（固定 640×620 视野与 IMG-15 严格绑定坐标比例） -->
+          <div class="roof-workshop" id="roof-workshop" data-lock-swipe="true">
+            <div class="roof-canvas-box" id="roof-canvas-box">
+              <img src="assets/IMG-15_blank_roof_canvas.jpg" class="roof-base-img" alt="素净待饰燕尾屋脊" draggable="false" />
+              <div class="roof-drop-guide" id="roof-drop-guide">可点下方「凤栖牡丹」或瓷片贴至脊顶 ↑</div>
+              <div class="roof-placed-layer" id="roof-placed-layer"></div>
+            </div>
+
+            <!-- 选中饰件后的快捷编辑条 -->
+            <div class="piece-toolbar" id="piece-toolbar" aria-hidden="true">
+              <button type="button" data-act="scaleDown" title="缩小">－</button>
+              <button type="button" data-act="scaleUp" title="放大">＋</button>
+              <button type="button" data-act="rotL" title="左旋">↺</button>
+              <button type="button" data-act="rotR" title="右旋">↻</button>
+              <button type="button" data-act="flip" title="镜像翻转">⇄</button>
+              <button type="button" data-act="del" class="act-del" title="移除">删</button>
+            </div>
+          </div>
+
+          <!-- 下部宣纸素材托盘 -->
+          <div class="workshop-tray" data-lock-swipe="true">
+            <div class="tray-cat-tabs" id="tray-cat-tabs">
+              <button type="button" class="cat-tab active" data-cat="all">全部(13)</button>
+              <button type="button" class="cat-tab" data-cat="hero">主景</button>
+              <button type="button" class="cat-tab" data-cat="flora">花叶</button>
+              <button type="button" class="cat-tab" data-cat="sky">龙鳞云浪</button>
+            </div>
+            <div class="tray-grid" id="tray-grid"></div>
+            <div class="workshop-actions">
+              <button type="button" class="btn-outline-sm" id="btn-clear-roof">清空重来</button>
+              <button type="button" class="btn-primary-sm wide" id="btn-finish-roof">定格我的飞檐 →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════ P11：共鸣 · 灯火双岸 ════════ -->
+        <section class="page page-night" data-page="11" id="p11">
+          <img src="assets/IMG-16_night_twins_glow.jpg" class="bg-full p11-bg" id="p11-bg" alt="海峡双岸夜色亮灯飞檐" />
+          <div class="night-glow-left" id="glow-left" aria-hidden="true"></div>
+          <div class="night-glow-right" id="glow-right" aria-hidden="true"></div>
+          <canvas id="night-particles" width="640" height="1260" class="night-particles"></canvas>
+
+          <div class="p11-header anim-item">
+            <div class="chap-badge dark">第四幕 · 情感升华</div>
+            <h2 class="sec-title light">共鸣 · 灯火双岸</h2>
+          </div>
+
+          <div class="p11-poem" id="p11-poem">
+            <p class="poem-line l1">一船彩瓷越碧波，两厢燕尾映明月。</p>
+            <p class="poem-line l2">屋脊高低或不同，护宅祈安是一心。</p>
+            <p class="poem-line l3">指尖碎瓷重成花，古艺今声接两岸。</p>
+          </div>
+
+          <div class="p11-actions" data-lock-swipe="true">
+            <button type="button" class="lantern-btn" id="btn-light-up">
+              <span class="lantern-ring"></span>
+              <span class="lantern-icon">✦</span>
+              <span id="lantern-label">轻点 · 同点双岸灯火</span>
+            </button>
+            <button type="button" class="btn-gold-cta" id="btn-to-bookmark" data-goto="12">领取专属「檐上吉兆」藏书票 →</button>
+          </div>
+        </section>
+
+        <!-- ════════ P12：尾页 · 檐上吉兆藏书票 ════════ -->
+        <section class="page page-paper" data-page="12" id="p12">
+          <div class="p12-header">
+            <div class="chap-badge">结语 · 专属留念</div>
+            <h2 class="sec-title sm">檐上吉兆 · 电子藏书票</h2>
+          </div>
+
+          <div class="bookmark-wrap" data-lock-swipe="true">
+            <canvas id="bookmark-canvas" width="640" height="1138" class="bookmark-canvas"></canvas>
+          </div>
+
+          <div class="bookmark-controls" data-lock-swipe="true">
+            <div class="blessing-pills" id="blessing-pills">
+              <button type="button" class="bless-pill active" data-b="0">花开富贵</button>
+              <button type="button" class="bless-pill" data-b="1">双岸平安</button>
+              <button type="button" class="bless-pill" data-b="2">匠艺常青</button>
+              <button type="button" class="bless-pill" data-b="3">檐上生花</button>
+            </div>
+            <div class="sign-row">
+              <input id="signer-input" type="text" maxlength="8" placeholder="输入署名（可选，最多8字）" />
+              <button type="button" class="btn-primary-sm" id="btn-save-bookmark">保存高清PNG</button>
+            </div>
+            <div class="p12-links">
+              <button type="button" class="btn-outline-xs" data-goto="10">再饰一檐</button>
+              <button type="button" class="btn-outline-xs" data-goto="1">重游画卷</button>
+              <button type="button" class="btn-outline-xs" id="btn-open-credits">素材与开源致谢</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 通用详情弹窗（P03 工具 / P07 澎湖特写 / P08 金唐殿 / 藏书票保存 / 致谢） -->
+      <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" data-lock-swipe="true">
+        <div class="modal-backdrop" data-close-modal="true"></div>
+        <div class="modal-card">
+          <button type="button" class="icon-close modal-close" id="btn-close-modal" aria-label="关闭弹窗">×</button>
+          <div id="modal-body" class="modal-body"></div>
+        </div>
+      </div>
+
+      <!-- 轻提示 Toast -->
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <div class="desktop-side-tip right-tip" aria-hidden="true">
+      <span>支持鼠标拖拽 / 滚轮 / ↑↓ 键翻页</span>
+      <span>640 × 1260 标准竖屏画布</span>
+    </div>
+  </div>
+
+  <!-- 内联无污染 Canvas Data URI 资源包（保证 file:// 双击也能导出 PNG） -->
+  <script src="js/canvas_assets.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
